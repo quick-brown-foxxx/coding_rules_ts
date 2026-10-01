@@ -1,0 +1,14 @@
+{
+  "name": "coding-rules-ts",
+  "version": "0.1.0",
+  "description": "TypeScript/JavaScript auxiliary skills for the myai agent skill system",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "validate": "node scripts/validate-skills.js"
+  },
+  "dependencies": {
+    "yaml": "^2.9.0"
+  }
+}

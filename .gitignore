@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Scratch
+.tmp/
+
+# Claude Code worktrees
+wrktrs/
+
+# Project worktrees
+.worktrees/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

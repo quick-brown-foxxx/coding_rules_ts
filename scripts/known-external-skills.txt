@@ -1,0 +1,16 @@
+# Canonical myai parent skills referenced by this repo's extensions.
+# One name per line. Blank lines and lines starting with # are ignored.
+# These will grow as TypeScript extensions are added.
+engineering-principles
+architecting-changes
+setting-up-projects
+setting-up-backends
+high-level-testing-strategy
+architecting-test-infra
+test-driven-development
+manual-testing
+api-design
+api-contracts
+building-backends
+writing-scripts
+documentation-and-adrs
