@@ -26,12 +26,27 @@ Each skill here extends one or more myai parent skills. Load order:
 
 | Skill | myai Parent(s) | Description |
 |---|---|---|
-| `placeholder-skill` | (none) | Placeholder that proves the validator works; deleted once real skills exist |
+| `setting-up-typescript-projects` | `engineering-principles`, `setting-up-projects` | Bootstrap and reconfigure TypeScript projects: pnpm, strict `tsconfig`, typed ESLint, Prettier, Vitest, Husky, and the downstream bootstrap script. |
+
+## Templates
+
+`templates/` holds the copy-paste strict baseline promoted from myai's ruleset research
+(ESLint shared + untyped + typed configs, strict `tsconfig` base + project config, Prettier,
+`.npmrc` package-manager enforcement, `.gitattributes`, Husky pre-commit, `package.json`, CI,
+and a starter `src/` module). The canonical way to apply them is the bootstrap script:
+
+```bash
+skills/setting-up-typescript-projects/bootstrap_downstream_repo.sh --package-name my-app TARGET_REPO
+```
+
+It promotes the templates, renders the project name, and runs `pnpm install`,
+`pnpm lint-full`, and `pnpm test` in the new repo.
 
 ## Layout
 
 ```text
 skills/      Canonical skills: one flat directory per skill, each with SKILL.md
+templates/   Copy-paste baseline files for downstream TypeScript projects
 scripts/     Skill validator (validate-skills.js + lib/skill-lint.js)
 notes/       Scratch and reference material (not canonical)
 ```
@@ -45,5 +60,6 @@ npm run validate
 
 ## Status
 
-Phase 0 (see the roadmap): repository scaffold, validator convention, and one minimal skill
-to prove discovery. Real TypeScript skills are added in later phases.
+Roadmap Phase 1: the strict ruleset templates are promoted and the
+`setting-up-typescript-projects` foundation skill is drafted. Later phases add React,
+backend, architecture, and testing skills.

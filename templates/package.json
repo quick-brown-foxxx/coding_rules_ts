@@ -1,0 +1,56 @@
+{
+  "name": "todo-project-name",
+  "version": "0.1.0",
+  "description": "TODO_DESCRIPTION",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@12.8.1",
+  "engines": {
+    "node": ">=24",
+    "npm": "please-use-pnpm",
+    "yarn": "please-use-pnpm"
+  },
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "lint": "eslint .",
+    "lint:fix": "prettier --write . && eslint . --fix && prettier --write .",
+    "lint:typed": "eslint --config eslint.config.typed.ts .",
+    "lint:typed:fix": "eslint --config eslint.config.typed.ts . --fix && prettier --write .",
+    "lint-full": "tsc --noEmit && eslint --config eslint.config.typed.ts . && prettier --check .",
+    "lint-full:fix": "prettier --write . && eslint --config eslint.config.typed.ts . --fix && prettier --write . && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "typecheck:watch": "tsc --noEmit --watch",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "test": "vitest run",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "prettier --write",
+      "eslint --config eslint.config.typed.ts --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,scss,yaml,yml,html}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@total-typescript/ts-reset": "^0.6.1",
+    "@types/node": "^24.0.0",
+    "@vitest/eslint-plugin": "^1.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
+    "jiti": "^2.5.1",
+    "lint-staged": "^16.1.0",
+    "only-allow": "^1.2.1",
+    "prettier": "^3.9.9",
+    "prettier-plugin-organize-imports": "^4.2.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.0",
+    "vitest": "^5.0.3"
+  }
+}

@@ -1,6 +1,5 @@
 # Canonical myai parent skills referenced by this repo's extensions.
 # One name per line. Blank lines and lines starting with # are ignored.
-# These will grow as TypeScript extensions are added.
 engineering-principles
 architecting-changes
 setting-up-projects
@@ -14,3 +13,13 @@ api-contracts
 building-backends
 writing-scripts
 documentation-and-adrs
+
+# Planned sibling TypeScript skills in this repo (added in later roadmap
+# phases). Listed here so references from the foundation skill do not warn.
+setting-up-react-projects
+setting-up-typescript-backends
+architecting-typescript-changes
+writing-typescript-code
+testing-typescript
+testing-frontends
+building-react-frontends

@@ -16,6 +16,8 @@ more canonical myai parent skills instead of restating their theory.
 
 ```text
 skills/      Canonical skills. Flat: skills/<name>/SKILL.md
+             Bootstrap helper: skills/setting-up-typescript-projects/bootstrap_downstream_repo.sh
+templates/   Copy-paste baseline files promoted into downstream TS projects
 scripts/     Skill validator (validate-skills.js, lib/skill-lint.js, known-external-skills.txt)
 notes/       Scratch and borrowed reference material. Not canonical, not validated.
 ```
@@ -46,8 +48,15 @@ The validator is copied from myai and checks canonical layout, YAML frontmatter,
 description routing cues, tag shape, body length, and cross-skill references. Unknown
 cross-skill references are warnings; structural problems are errors and fail the command.
 
-## Adding the First Real Skill
+## Templates
 
-Phase 0 ships one placeholder skill (`skills/placeholder-skill/`) purely to prove the
-pipeline. Delete it when the first real TypeScript skill lands, and update the README table
-and count in the same change.
+`templates/` is the strict TypeScript baseline derived from myai's ruleset research. It is
+consumed by `skills/setting-up-typescript-projects/bootstrap_downstream_repo.sh`, which
+promotes the files, renders the project name, and runs the checks. When changing a template:
+
+- Keep `eslint.shared.ts` free of type-aware rules; type-aware rules belong in
+  `eslint.config.typed.ts`.
+- Keep `templates/package.json` mirroring the scripts and `lint-staged` that the skill
+  documents, and keep the toolchain pinned (`typescript@~6.0`, `eslint@^9`).
+- Keep templates Prettier-clean; the downstream `pnpm lint-full` runs `prettier --check`.
+- Update the SKILL.md and README if the template set changes.
